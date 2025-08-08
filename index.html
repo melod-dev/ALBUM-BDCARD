@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>3D Image Gallery with Birthday Card</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    position:relative;display:flex;justify-content:center;align-items:center;
+    min-height:100vh;overflow:hidden;
+    font-family:'Indie Flower', cursive, sans-serif !important;
+    z-index:0
+  }
+  body::before{
+    content:'';position:fixed;top:0;left:0;width:100%;height:100%;
+    background:url('33.jpg') no-repeat center/cover;
+    transform:rotate(180deg);z-index:-1
+  }
+  .bday3d_container{position:relative}
+  .bday3d_box{
+    position:relative;width:200px;height:200px;
+    transform-style:preserve-3d;transition:1.5s;
+    transform:perspective(1000px) rotateY(0)
+  }
+  .bday3d_box span{
+    position:absolute;top:0;left:0;width:200px;height:200px;
+    transform-origin:center;transform-style:preserve-3d;
+    transform:rotateY(calc(var(--i)*45deg)) translateZ(300px);
+    -webkit-box-reflect:below 0 linear-gradient(transparent,#0004)
+  }
+  .bday3d_box span img{
+    position:absolute;top:0;left:0;width:200px;height:200px;
+    object-fit:contain;user-select:none
+  }
+  .bday3d_btns{
+    position:absolute;bottom:-100px;left:50%;
+    transform:translateX(-50%);
+    display:flex;gap:30px
+  }
+  .bday3d_btns .bday3d_btn{
+    position:relative;width:60px;height:60px;
+    border:2px solid #fff;border-radius:50%;
+    display:flex;justify-content:center;align-items:center;
+    cursor:pointer
+  }
+  .bday3d_btns .bday3d_btn:active{background:#fff}
+  .bday3d_btns .bday3d_prev::before,
+  .bday3d_btns .bday3d_next::before{
+    content:'';position:absolute;width:15px;height:15px;
+    border-top:3px solid #fff;border-right:3px solid #fff
+  }
+  .bday3d_btns .bday3d_prev::before{transform:rotate(-135deg)}
+  .bday3d_btns .bday3d_next::before{transform:rotate(45deg)}
+  .bday3d_btns .bday3d_btn:active::before{border-color:#000}
+  #bday3d_gift{
+    position:fixed;bottom:20px;right:20px;
+    width:120px;height:auto;display:none;
+    z-index:10;cursor:pointer
+  }
+  h4{
+    font-size:26px;line-height:1;
+    font-family:'Amatic SC', cursive !important
+  }
+  .bday3d_color1{color:#1BBC9B}
+  .bday3d_color2{color:#C0392B}
+  .bday3d_card{
+    color:#013243;
+    position:fixed;top:50%;left:50%;
+    width:300px;height:400px;background:#fff;
+    transform-style:preserve-3d;
+    transform:translate(-50%, -50%) perspective(2000px);
+    box-shadow:inset 300px 0 50px rgba(0,0,0,.2),
+               20px 0 60px rgba(0,0,0,.3);
+    transition:1s;display:none;z-index:20
+  }
+  .bday3d_card:hover{
+    transform:translate(-50%, -50%) perspective(2000px) rotate(15deg) scale(1.2);
+    box-shadow:inset 20px 0 50px rgba(0,0,0,.3),
+               0 10px 100px rgba(0,0,0,.4)
+  }
+  .bday3d_card::before,
+  .bday3d_card::after{
+    content:'';position:absolute
+  }
+  .bday3d_card::before{
+    top:-5px;left:0;width:100%;height:5px;
+    background:rgba(186,193,186,.8);
+    transform-origin:bottom;transform:skewX(-45deg)
+  }
+  .bday3d_card::after{
+    top:0;right:-5px;width:5px;height:100%;
+    background:rgba(146,162,156,.8);
+    transform-origin:left;transform:skewY(-45deg)
+  }
+  .bday3d_card .bday3d_imgBox{
+    width:100%;height:100%;position:relative;
+    transform-origin:left;transition:.7s
+  }
+  .bday3d_card .bday3d_bark{
+    position:absolute;background:#fff;
+    width:100%;height:100%;opacity:0;
+    transition:.7s
+  }
+  .bday3d_card .bday3d_imgBox img{
+    min-width:250px;max-height:400px
+  }
+  .bday3d_card:hover .bday3d_imgBox{
+    transform:rotateY(-135deg)
+  }
+  .bday3d_card:hover .bday3d_bark{
+    opacity:1;transition:.6s;
+    box-shadow:300px 200px 100px rgba(0,0,0,.2) inset
+  }
+  .bday3d_card .bday3d_details{
+    position:absolute;top:20%;left:0;
+    box-sizing:border-box;padding-left:10px;
+    z-index:-1;margin-top:10px
+  }
+  .bday3d_card .bday3d_details p{
+    font-size:16px;line-height:1.4;
+    transform:rotate(-10deg);
+    padding-left:10px
+  }
+  .bday3d_card .bday3d_details h4{
+    text-align:center;position:relative;top:-30px
+  }
+  .bday3d_text-right{text-align:right}
+</style>
+</head>
+<body>
+  <div class="bday3d_container">
+    <div class="bday3d_box">
+      <span style="--i:1"><img src="1.jpg" alt=""></span>
+      <span style="--i:2"><img src="2.png" alt=""></span>
+      <span style="--i:3"><img src="3.png" alt=""></span>
+      <span style="--i:4"><img src="4.png" alt=""></span>
+      <span style="--i:5"><img src="5.png" alt=""></span>
+      <span style="--i:6"><img src="6.png" alt=""></span>
+      <span style="--i:7"><img src="7.png" alt=""></span>
+      <span style="--i:8"><img src="8.png" alt=""></span>
+
+    </div>
+    <div class="bday3d_btns">
+      <div class="bday3d_btn bday3d_prev"></div>
+      <div class="bday3d_btn bday3d_next"></div>
+    </div>
+  </div>
+  <img id="bday3d_gift" src="QB1GIFT.gif" alt="Gift">
+  <div id="bday3d_birthdayCard" class="bday3d_card">
+    <div class="bday3d_imgBox">
+      <div class="bday3d_bark"></div>
+      <img src="REX NUEVO.png" alt="Birthday Image">
+    </div>
+    <div class="bday3d_details">
+      <h4 class="bday3d_color2 margin">HAPPY BIRTHDAY</h4>
+      <p>Wishing you strength, clarity,</p>
+      <p>and everything you’ve been working toward.</p>
+      <p>May this year bring peace to your mind, purpose to your days,</p>
+      <p>and success to your steps.</p>
+      <p>You’re not just aging — you’re</p>
+      <p>leveling up like a boss. 👑</p>
+      <p>Keep going — you’re built for this.</p>
+      <p>Stay solid. Stay smart. Stay you.</p>
+      <p class="bday3d_text-right">Happy Birthday</p>
+      <p class="bday3d_text-right">REXY BOY♡</p>
+    </div>
+  </div>
+  <script>
+    function init3DGalleryWithCard(){
+      const prev=document.querySelector('.bday3d_prev'),
+            next=document.querySelector('.bday3d_next'),
+            box=document.querySelector('.bday3d_box');
+      let degrees=0;
+      prev.onclick=()=>{degrees+=45;box.style.transform=`perspective(1000px) rotateY(${degrees}deg)`};
+      next.onclick=()=>{degrees-=45;box.style.transform=`perspective(1000px) rotateY(${degrees}deg)`};
+      setTimeout(()=>document.getElementById('bday3d_gift').style.display='block',2000);
+      document.getElementById('bday3d_gift').onclick=()=>{
+        const card=document.getElementById('bday3d_birthdayCard');
+        card.style.display=card.style.display==='block'?'none':'block'
+      }
+    }
+    window.addEventListener('DOMContentLoaded',init3DGalleryWithCard);
+  </script>
+</body>
+</html>
